@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  departure_airport: one
+  arrival_airport: one
+  flight_date: 2025-11-18
+  flight_time: 2025-11-18 14:54:45
+  flight_duration: MyString
+
+two:
+  departure_airport: two
+  arrival_airport: two
+  flight_date: 2025-11-18
+  flight_time: 2025-11-18 14:54:45
+  flight_duration: MyString
