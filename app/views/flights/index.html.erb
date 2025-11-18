@@ -1,0 +1,29 @@
+<h1>Welcome</h1>
+
+<h3>Flights</h3>
+<%=form_with model:@flight, url: search_flights_path, method: :get do |f|%>
+<div>
+    <%=f.label :flight_departure_id, "Departure airport"%><br>
+    <%=f.select(:flight_departure_id, @airport_options)%>
+</div>
+<div>
+    <%=f.label :flight_arriving_id, "Arriving airport"%><br>
+    <%=f.select(:flight_arriving_id, @airport_options)%>
+</div>
+<div>
+    <%=f.label :passenger_number, "Number of passengers"%><br>
+    <%=f.select(:passenger_number, @number_of_passengers)%>
+</div>
+<div>
+    <%=f.label :flight_date, "Flight date"%><br>
+    <%=select_tag(:flight_date, options_for_select(@flight_dates))%>
+</div>
+<%= f.submit "Search flight" %>
+<%end%>
+
+<% if @flights.present?%>
+    <%@flights.each do |f|%>
+    <p>Found:</p>
+    <p><%=f.flight_date%> </p>
+    <%end%>
+<%end%>

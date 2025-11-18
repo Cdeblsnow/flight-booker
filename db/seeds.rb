@@ -17,13 +17,33 @@ Airport.create(code: "FAT")
 Airport.create(code: "LGB")
 Airport.create(code: "LAX")
 Airport.create(code: "OAK")
-Flight.create(departure_airport_id: 1, arrival_airport_id: 10, flight_date: "2025/12/01",
+Flight.create(departure_airport_id: Airport.find_by(code: "DAB").id,
+arrival_airport_id: Airport.find_by(code: "OAK").id, flight_date: "2025/12/01",
 flight_time: "11:00:00")
-Flight.create(departure_airport_id: 5, arrival_airport_id: 1, flight_date: "2025/12/01",
-flight_time: "13:30:00")
-Flight.create(departure_airport_id: 6, arrival_airport_id: 2, flight_date: "2025/12/01",
+Flight.create(departure_airport_id: Airport.find_by(code: "FLL").id,
+arrival_airport_id: Airport.find_by(code: "RSW").id, flight_date: "2025/12/01",
 flight_time: "11:00:00")
-Flight.create(departure_airport_id: 1, arrival_airport_id: 10, flight_date: "2025/12/01",
-flight_time: "14:00:00")
-Flight.create(departure_airport_id: 3, arrival_airport_id: 8, flight_date: "2025/12/01",
-flight_time: "10:00:00")
+Flight.create(departure_airport_id: Airport.find_by(code: "FAT").id,
+arrival_airport_id: Airport.find_by(code: "FLL").id, flight_date: "2025/12/01",
+flight_time: "11:00:00")
+Flight.create(departure_airport_id: Airport.find_by(code: "EYW").id,
+arrival_airport_id: Airport.find_by(code: "OAK").id, flight_date: "2025/12/01",
+flight_time: "11:00:00")
+Flight.create(departure_airport_id: Airport.find_by(code: "RSW").id,
+arrival_airport_id: Airport.find_by(code: "FAT").id, flight_date: "2025/12/01",
+flight_time: "11:00:00")
+Flight.create(departure_airport_id: Airport.find_by(code: "LAX").id,
+arrival_airport_id: Airport.find_by(code: "BUR").id, flight_date: "2025/12/25",
+flight_time: "11:00:00")
+Flight.create(departure_airport_id: Airport.find_by(code: "JAX").id,
+arrival_airport_id: Airport.find_by(code: "OAK").id, flight_date: "2025/12/30",
+flight_time: "11:00:00")
+Flight.create(departure_airport_id: Airport.find_by(code: "EYW").id,
+arrival_airport_id: Airport.find_by(code: "OAK").id, flight_date: "2025/12/20",
+flight_time: "11:00:00")
+Flight.create(departure_airport_id: Airport.find_by(code: "BUR").id,
+arrival_airport_id: Airport.find_by(code: "OAK").id, flight_date: "2025/12/25",
+flight_time: "11:00:00")
+Flight.create(departure_airport_id: Airport.find_by(code: "DAB").id,
+arrival_airport_id: Airport.find_by(code: "OAK").id, flight_date: "2025/12/30",
+flight_time: "11:00:00")
