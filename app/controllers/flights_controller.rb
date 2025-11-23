@@ -9,6 +9,8 @@ class FlightsController < ApplicationController
   end
 
   def search
+    @booking = Booking.new
+    @passengers = flight_params[:passenger_number]
     @flights = Flight.where(departure_airport_id: flight_params[:flight_departure_id]).where(
       arrival_airport_id: flight_params[:flight_arriving_id]).where(
       flight_date: flight_params[:flight_date])

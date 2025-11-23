@@ -22,8 +22,18 @@
 <%end%>
 
 <% if @flights.present?%>
-    <%@flights.each do |f|%>
-    <p>Found:</p>
-    <p><%=f.flight_date%> </p>
+    <%=form_with model:@booking, url: new_booking_path, method: :get do |fly|%>
+        <%@flights.each do |f|%>
+            <div>
+                <p><Strong>From:</Strong> <%=Airport.find_by(id: f.departure_airport_id).code%></p>
+                <p><strong>To:</strong><%=Airport.find_by(id: f.arrival_airport_id).code%></p>
+                <p><strong>Date:</strong><%=f.flight_date%> </p>
+                <p><strong>At:</strong><%=f.flight_time%> </p>
+                <%=fly.label :selected_flight, "Select flight"%>
+                <%info = [f.id,@passengers] %>
+                <%=fly.radio_button :selected_flight, info.to_json%>
+            </div>
+        <%end%>
+        <%= fly.submit "Select" %>
     <%end%>
 <%end%>
