@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_11_20_152824) do
+ActiveRecord::Schema[8.0].define(version: 2025_11_25_165729) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -25,6 +25,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_20_152824) do
     t.string "number_of_passengers"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "ticket", default: "", null: false
   end
 
   create_table "flights", force: :cascade do |t|
@@ -44,6 +45,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_11_20_152824) do
     t.string "email"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "ticket"
   end
 
   add_foreign_key "flights", "airports", column: "arrival_airport_id"
