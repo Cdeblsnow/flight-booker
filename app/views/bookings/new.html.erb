@@ -11,12 +11,14 @@
         
         <%= f.hidden_field @booking.flight_id%>
         <%= f.hidden_field @booking.number_of_passengers%>
-        <%@booking.number_of_passengers.times do%>
-        <%= f.fields_for @booking.user.build do |sub_form|%>
-            <%=sub_form.label :name, "Passenger full name"%>
-            <%=sub_form.text_field :name%>
-            <%=sub_form.label :email, "Passenger email"%>
-            <%=sub_form.text_field :email%>
-            <%= sub_form.hidden_field @ticket%>
+        <%@booking.number_of_passengers.to_i.times do%>
+            <%= f.fields_for @booking.passenger.build do |sub_form|%>
+                <%=sub_form.label :name, "Passenger full name"%>
+                <%=sub_form.text_field :name%>
+                <%=sub_form.label :email, "Passenger email"%>
+                <%=sub_form.text_field :email%>
+                <%=sub_form.hidden_field :ticket, value: @ticket%>
+            <%end%> 
         <%end%>
+    <%= f.submit "Submit" %>
 <%end%>

@@ -1,11 +1,11 @@
 class BookingsController < ApplicationController
   before_action :flight_info, only: [ :new ]
   before_action :ticket_generator, only: [ :new ]
-  accepts_nested_attributes_for :user
+
   def new
     @booking = Booking.new
     @booking.flight_id = parsed_params.first
-    @booking.number_of_passengers = parsed_params[1].to_i
+    @booking.number_of_passengers = parsed_params[1]
   end
 
   def create
