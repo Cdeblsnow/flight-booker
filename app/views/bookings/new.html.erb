@@ -9,16 +9,15 @@
             <p><strong>Estimated flight duration:</strong> <%=@flight_time %> </p>
         </div>
         
-        <%= f.hidden_field @booking.flight_id%>
-        <%= f.hidden_field @booking.number_of_passengers%>
-        <%@booking.number_of_passengers.to_i.times do%>
-            <%= f.fields_for @booking.passenger.build do |sub_form|%>
+        <%= f.hidden_field :flight_id, value: @booking.flight_id%>
+        <%= f.hidden_field :passenger_number, value: @booking.number_of_passengers%>
+        <%= f.hidden_field :ticket, value: @ticket%>
+            <%= f.fields_for :passengers do |sub_form|%>
                 <%=sub_form.label :name, "Passenger full name"%>
                 <%=sub_form.text_field :name%>
                 <%=sub_form.label :email, "Passenger email"%>
                 <%=sub_form.text_field :email%>
                 <%=sub_form.hidden_field :ticket, value: @ticket%>
             <%end%> 
-        <%end%>
     <%= f.submit "Submit" %>
 <%end%>

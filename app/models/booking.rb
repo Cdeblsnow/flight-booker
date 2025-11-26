@@ -1,12 +1,13 @@
 class Booking < ApplicationRecord
-  has_many :passenger
+  has_many :passengers
   has_many :flights
-  accepts_nested_attributes_for :passenger
+  accepts_nested_attributes_for :passengers
 
-  def successful_booked(passengers)
+  def successful_booked(passengers, booking_id)
     ActiveRecord::Base.transaction do
-      passengers.each do |p|
-        User.create!(name: p[:name], email: p[:email], ticket: p[:ticket])
+      p passengers
+      passengers.each do |k, v|
+        Passenger.create!(name: v[:name], email: v[:email], ticket: v[:ticket], booking_id: booking_id)
       end
     end
   end
