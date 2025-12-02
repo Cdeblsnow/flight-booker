@@ -1,1 +1,11 @@
 <h2>Your booking</h2>
+
+<div>
+    <p><strong>Number of passengers</strong> <%=@booking.number_of_passengers%> </p>
+    <p><strong>Ticket</strong> <%=@booking.ticket%> </p>
+    <p><Strong>From:</Strong> <%=@flight.departure_airport.code%></p>
+    <p><strong>To:</strong> <%=@flight.arrival_airport.code%></p>
+    <p><strong>Date:</strong> <%=@flight.flight_date%> </p>
+    <p><strong>At:</strong> <%=@flight.flight_time %> </p>
+    <p><strong>Estimated flight duration:</strong> <%=@flight.flight_duration %> </p>
+</div>
