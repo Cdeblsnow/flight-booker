@@ -12,12 +12,20 @@
         <%= f.hidden_field :flight_id, value: @booking.flight_id%>
         <%= f.hidden_field :passenger_number, value: @booking.number_of_passengers%>
         <%= f.hidden_field :ticket, value: @ticket%>
-            <%= f.fields_for :passengers do |sub_form|%>
-                <%=sub_form.label :name, "Passenger full name"%>
-                <%=sub_form.text_field :name%>
-                <%=sub_form.label :email, "Passenger email"%>
-                <%=sub_form.text_field :email%>
-                <%=sub_form.hidden_field :ticket, value: @ticket%>
-            <%end%> 
+            
+        <div data-controller="passenger">
+            <template data-passenger-target = "passengerTemplate">
+                <label for="name">Passenger full name</label> 
+                <input type="text" id="name" name="name">
+                <label for="email">Passenger email</label>
+                <input type="text" id="email" name="email">
+            </template>
+        </div>
+
+        <div data-passenger-target="output" data-toggle-visible-class="hide">>
+            <button data-action="click->passenger#">Add Passenger</button>
+            <button class="hide">Remove Passenger</button>
+        </div>
     <%= f.submit "Submit" %>
 <%end%>
+
