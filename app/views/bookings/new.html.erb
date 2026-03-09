@@ -12,20 +12,32 @@
         <%= f.hidden_field :flight_id, value: @booking.flight_id%>
         <%= f.hidden_field :passenger_number, value: @booking.number_of_passengers%>
         <%= f.hidden_field :ticket, value: @ticket%>
-            
-        <div data-controller="passenger">
+
+        <div data-controller="passenger" data-passenger-visible-class="hide" class="passengerAdd">
             <template data-passenger-target = "passengerTemplate">
-                <label for="name">Passenger full name</label> 
-                <input type="text" id="name" name="name">
-                <label for="email">Passenger email</label>
-                <input type="text" id="email" name="email">
+                    <div>
+                        <label>Passenger full name</label>
+                        <input type="text"  name="booking[passengers_attributes][uniq_id][name]">
+                        <label>Passenger email</label>
+                        <input type="text" name="booking[passengers_attributes][uniq_id][email]">
+                        <input type="hidden" name="booking[passengers_attributes][uniq_id][ticket]" value="<%= @ticket %>">
+                    </div>
             </template>
+
+            <%= f.fields_for :passengers do |sub_form|%> 
+                <%=sub_form.label :name, "Passenger full name"%>
+                <%=sub_form.text_field :name%>
+                <%=sub_form.label :email, "Passenger email"%>
+                <%=sub_form.text_field :email%>
+                <%=sub_form.hidden_field :ticket, value: @ticket%> 
+            <%end%> 
+
+            <div data-passenger-target="output" ></div>
+            <button type="button" data-action="click->passenger#addOne">Add Passenger</button>
+            <button type="button" data-action="click->passenger#rmvOne"class="hide">Remove Passenger</button>
         </div>
 
-        <div data-passenger-target="output" data-toggle-visible-class="hide">>
-            <button data-action="click->passenger#">Add Passenger</button>
-            <button class="hide">Remove Passenger</button>
-        </div>
+        
     <%= f.submit "Submit" %>
 <%end%>
 

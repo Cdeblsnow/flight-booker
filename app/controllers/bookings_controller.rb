@@ -22,7 +22,6 @@ class BookingsController < ApplicationController
     )
 
     if @booking.save
-      @booking.successful_booked(array_of_hash, @booking.id)
       redirect_to @booking
     else
       render :new, status: :unprocessable_entity

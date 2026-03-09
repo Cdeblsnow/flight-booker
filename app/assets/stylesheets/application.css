@@ -12,3 +12,13 @@
  .hide {
     display: none;
  }
+
+ .passengerAdd{
+    display: flex;
+    height: auto;
+    flex-wrap: wrap;
+    width: 150px;
+    margin: 2px;
+    align-items: flex-start;
+    padding: 5px;
+ }
