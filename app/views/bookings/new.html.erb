@@ -10,17 +10,19 @@
         </div>
         
         <%= f.hidden_field :flight_id, value: @booking.flight_id%>
-        <%= f.hidden_field :passenger_number, value: @booking.number_of_passengers%>
         <%= f.hidden_field :ticket, value: @ticket%>
-
+        
         <div data-controller="passenger" data-passenger-visible-class="hide" class="passengerAdd">
+            <%= f.hidden_field :passenger_number, value: @booking.number_of_passengers,
+            data: { passenger_target: "passengerCount"}%>
             <template data-passenger-target = "passengerTemplate">
-                    <div>
+                    <div class="passenger-row">
                         <label>Passenger full name</label>
                         <input type="text"  name="booking[passengers_attributes][uniq_id][name]">
                         <label>Passenger email</label>
                         <input type="text" name="booking[passengers_attributes][uniq_id][email]">
                         <input type="hidden" name="booking[passengers_attributes][uniq_id][ticket]" value="<%= @ticket %>">
+                        <button type="button" data-passenger-target="btn" data-action="click->passenger#rmvOne"class="hide">Remove Passenger</button>
                     </div>
             </template>
 
@@ -34,7 +36,6 @@
 
             <div data-passenger-target="output" ></div>
             <button type="button" data-action="click->passenger#addOne">Add Passenger</button>
-            <button type="button" data-action="click->passenger#rmvOne"class="hide">Remove Passenger</button>
         </div>
 
         
