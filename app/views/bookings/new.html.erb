@@ -13,7 +13,7 @@
         <%= f.hidden_field :ticket, value: @ticket%>
         
         <div data-controller="passenger" data-passenger-visible-class="hide" class="passengerAdd">
-            <%= f.hidden_field :passenger_number, value: @booking.number_of_passengers,
+            <%= f.hidden_field :number_of_passengers, value: @booking.number_of_passengers,
             data: { passenger_target: "passengerCount"}%>
             <template data-passenger-target = "passengerTemplate">
                     <div class="passenger-row">

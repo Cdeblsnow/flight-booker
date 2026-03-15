@@ -8,7 +8,7 @@ export default class extends Controller {
 
   connect() {
     console.log("Controller connected. Template target:", this.passengerTemplateTarget);
-    this.passengerNumberValue = parseInt(this.passengerCountTarget.value) || 1
+    this.passengerNumberValue = parseInt(this.passengerCountTarget.value) || 0
   }
 
   passengerNumberValueChanged(){

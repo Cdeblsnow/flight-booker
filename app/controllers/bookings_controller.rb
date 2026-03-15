@@ -6,7 +6,6 @@ class BookingsController < ApplicationController
     @booking = Booking.new
     @booking.flight_id = parsed_params.first
     @booking.number_of_passengers = parsed_params[1]
-    parsed_params[1].to_i.times { @booking.passengers.build }
   end
 
   def show
@@ -15,15 +14,15 @@ class BookingsController < ApplicationController
   end
 
   def create
-    @booking = Booking.new(
-      flight_id: booking_params[:flight_id],
-      number_of_passengers: booking_params[:passenger_number],
-      ticket: booking_params[:ticket]
-    )
+    @booking = Booking.new(booking_params)
 
     if @booking.save
+      @booking.passengers.each do |passenger|
+      PassengerMailer.with(passenger: passenger, booking: @booking).booked_email.deliver_now
+      end
       redirect_to @booking
     else
+
       render :new, status: :unprocessable_entity
     end
   end
@@ -35,7 +34,7 @@ class BookingsController < ApplicationController
 
   def booking_params
     params.require(:booking).permit(:flight_id,
-    :passenger_number,
+    :number_of_passengers,
     :ticket,
     passengers_attributes: [ :name, :email, :ticket ]
      )
